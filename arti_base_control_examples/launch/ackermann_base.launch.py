@@ -1,5 +1,5 @@
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument
+from launch.actions import DeclareLaunchArgument, GroupAction
 from launch.substitutions import LaunchConfiguration, Command, PathJoinSubstitution, FindExecutable
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
@@ -68,7 +68,7 @@ def generate_launch_description():
     )
 
     # --- Final launch description ---
-    return LaunchDescription([
+    launch_group = GroupAction([
         DeclareLaunchArgument('respawn', default_value='false'),
         DeclareLaunchArgument('max_velocity_linear', default_value='2.0'),
         DeclareLaunchArgument('max_velocity_angular', default_value='1.5708'),
@@ -81,5 +81,11 @@ def generate_launch_description():
         DeclareLaunchArgument('use_mockup', default_value='true'),
 
         robot_state_publisher_node,
-        base_control_node
+        base_control_node,
     ])
+
+    return LaunchDescription(
+        [
+            launch_group
+        ]
+    )
